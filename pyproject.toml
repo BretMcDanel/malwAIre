@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malwAIre"
+version = "0.3.1"
+description = "Static safety scanner for downloaded machine learning model files"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Bret McDanel" }]
+keywords = ["security", "machine-learning", "pickle", "supply-chain", "model-scanning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+hdf5 = ["h5py>=3.0"]
+dev = ["numpy>=1.21", "h5py>=3.0"]
+
+[project.urls]
+Homepage = "https://github.com/BretMcDanel/malwAIre"
+Repository = "https://github.com/BretMcDanel/malwAIre"
+Issues = "https://github.com/BretMcDanel/malwAIre/issues"
+Author = "https://github.com/BretMcDanel"
+
+[project.scripts]
+malwaire = "malwaire.cli:main"
+
+[tool.setuptools]
+packages = ["malwaire"]
